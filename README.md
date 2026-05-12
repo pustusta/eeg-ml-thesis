@@ -1,93 +1,244 @@
-# eeg-ml-thesis
+# EEG ML Thesis
 
+This repository contains the preprocessing, feature-selection, and model-training code for an EEG-based binary classification thesis project.
 
+The main task is to classify EEG segments as `autistic` or `non-autistic` using normalized EEG data, subject-aware cross-validation, and neural network models such as EEGNet and EEG Conformer.
 
-## Getting started
+## Reference Files
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Two commented reference scripts are placed at the top level of the repository so they are easy to find:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.tu-berlin.de/kati2308/eeg-ml-thesis.git
-git branch -M main
-git push -uf origin main
+```text
+EEGNet_reference.py
+EEG_Conformer_reference.py
 ```
 
-## Integrate with your tools
+These files are meant for reading and understanding the project. They explain the full EEGNet and EEG Conformer pipelines, including:
 
-* [Set up project integrations](https://git.tu-berlin.de/kati2308/eeg-ml-thesis/-/settings/integrations)
+- what each major code block does
+- why the experiment files are intentionally similar
+- what the main `True` / `False` configuration variables control
+- how data loading, filtering, channel selection, splitting, training, thresholding, and evaluation work
+- how the EEGNet architecture works
+- how the EEG Conformer architecture works
 
-## Collaborate with your team
+## Project Structure
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```text
+EEGNet_reference.py
+EEG_Conformer_reference.py
 
-## Test and Deploy
+data/
+  MASTER_manifest_CLEAN.csv
+  MASTER_manifest_RAW_NORMALIZED.csv
+  original_dataset/
+  raw_cut_data/
+  normalized_per_subject_per_channel_cut_data/
 
-Use the built-in continuous integration in GitLab.
+preprocessing_scripts/
+  segmentation/
+  normalization/
+  subject_selection/
+  feature_selection/
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+training_scripts/
+  eegnet/
+  eeg-conformer/
+```
 
-***
+## Important Note About Repetition
 
-# Editing this README
+Many notebooks in this project are intentionally very similar.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+This is done on purpose. The goal is consistency and safety: each experiment can be opened, checked, and run independently without needing to worry that hidden changes in another file will affect the result.
 
-## Suggestions for a good README
+For example, EEGNet and EEG Conformer notebooks often share the same structure:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+1. Mount/load the data.
+2. Read the manifest.
+3. Filter subjects or activities.
+4. Select channels and frequency bands.
+5. Build train/validation/test splits by subject.
+6. Train the model.
+7. Evaluate metrics and save fold-level results.
 
-## Name
-Choose a self-explaining name for your project.
+This structure makes the experiments easier to review and compare, because each notebook contains the full setup needed to reproduce its results.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Main Workflows
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### 1. Segmentation
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Located in:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```text
+preprocessing_scripts/segmentation/
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+These notebooks cut the original EEG recordings into fixed-length segments and help visually inspect individual segments.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 2. Normalization
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Located in:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```text
+preprocessing_scripts/normalization/
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+These notebooks normalize EEG data, especially per subject and per channel, so that model training is less affected by absolute amplitude differences between subjects.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### 3. Subject Selection
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Located in:
 
-## License
-For open source projects, say how it is licensed.
+```text
+preprocessing_scripts/subject_selection/
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+These notebooks check subject groups and exclusion choices. This is important because the experiments use subject-level splitting, not random segment-level splitting.
+
+The final ASD-vs-control experiments use a more homogeneous non-autistic control subset. During preliminary experiments, several non-autistic subjects consistently destabilized model performance. An additional exploratory subgroup analysis showed that these excluded controls were systematically distinguishable from the included controls, rather than arbitrary noisy samples.
+
+Included control subgroup:
+
+```text
+S11, S16, S17, S19, S2, S3, S8, S18, S20
+```
+
+Excluded control subgroup:
+
+```text
+S12, S14, S7, S5, S6, S15, S13, S9, S1, S10, S4
+```
+
+The detailed motivation and subgroup-classification results are described in thesis section 4.4.6 and Appendix A.6.
+
+### 4. Feature Selection
+
+Located in:
+
+```text
+preprocessing_scripts/feature_selection/
+```
+
+These notebooks test different channel combinations and frequency bands. The goal is to find which EEG channels and frequency ranges work best for classification.
+
+### 5. Final Training
+
+Located in:
+
+```text
+training_scripts/eegnet/
+training_scripts/eeg-conformer/
+```
+
+These notebooks run the final model configurations, including leave-one-subject-out or subject-aware evaluation setups.
+
+## Data Manifests
+
+The manifest CSV files describe where EEG segment files are stored and which labels they have.
+
+Important files:
+
+```text
+data/MASTER_manifest_CLEAN.csv
+data/MASTER_manifest_RAW_NORMALIZED.csv
+```
+
+The model scripts usually read a manifest, remove excluded subjects or labels, then construct a binary target:
+
+```python
+target = 1  # autistic
+target = 0  # non-autistic
+```
+
+In the experiment scripts, `label_0_meaning` is used for the activity type, such as `walk` or `dance`. The diagnostic label is converted into the binary `target` column used by the neural networks.
+
+## Models
+
+The repository includes experiments with:
+
+- EEGNet
+- EEG Conformer
+
+The EEGNet pipeline includes:
+
+- bandpass filtering
+- channel selection
+- subject-aware train/validation/test splits
+- PyTorch dataset and dataloaders
+- compact convolutional EEG classification
+- threshold selection
+- fold-level metrics
+- confusion matrices and classification reports
+
+The EEG Conformer pipeline includes:
+
+- bandpass filtering
+- channel selection
+- subject-aware train/validation/test splits
+- PyTorch dataset and dataloaders
+- transformer-based EEG classification
+- threshold selection
+- fold-level metrics
+- confusion matrices and classification reports
+
+## Evaluation
+
+The project uses subject-aware splitting to reduce data leakage.
+
+Common metrics:
+
+- accuracy
+- balanced accuracy
+- F1 score
+- ROC AUC
+- confusion matrix
+- recall for autistic and non-autistic classes
+
+Balanced accuracy is especially important because the number of segments or subjects per class may not be perfectly balanced.
+
+The experiments also create fold-level outputs such as `summary_df`, `splits_df`, and prediction tables. These make it possible to inspect subject splits, per-fold performance, selected thresholds, and segment-level predictions after training.
+
+## Running the Code
+
+Most notebooks were written for Google Colab.
+
+Typical setup:
+
+1. Upload or mount the dataset in Google Drive.
+2. Open the notebook in Colab.
+3. Check the paths at the top of the notebook.
+4. Run the cells from top to bottom.
+
+The notebooks expect paths similar to:
+
+```text
+/content/drive/MyDrive/diplom/
+/content/diplom/
+```
+
+If running locally, paths may need to be changed.
+
+## Requirements
+
+The main Python libraries are:
+
+- numpy
+- pandas
+- matplotlib
+- scipy
+- scikit-learn
+- torch
+
+## Commented Reference Scripts
+
+The files below are meant to make the EEGNet and EEG Conformer experiment pipelines easier to read:
+
+```text
+EEGNet_reference.py
+EEG_Conformer_reference.py
+```
+
+They keep the notebook-like structure with `# %%` cell markers and detailed comments. Each file explains the main True/False configuration variables, data preparation, channel and frequency selection, subject-aware splitting, training, threshold selection, evaluation metrics, confusion matrices, and the model architecture.
+
+The notebooks remain the main interactive Colab workflow. The reference `.py` files are provided as readable documentation-style versions for understanding, checking, and explaining the code.
