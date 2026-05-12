@@ -10,6 +10,16 @@ The original experiments were written as notebooks. This reference file keeps
 that notebook-like structure with `# %%` markers, so it can be opened as a
 regular Python script or as notebook-style cells in editors that support it.
 
+Data sources
+------------
+The preprocessed project data (`cut_data`, normalized EEG arrays, and manifests)
+are stored externally in the project Google Drive folder:
+https://drive.google.com/drive/folders/1haK5k7ednrD0RoFUJob3cUa5dFKBPesp
+
+The original public dataset is Move4AS: A Multimodal Dataset Addressing Motor
+Function in Autism, available from Figshare:
+https://springernature.figshare.com/articles/dataset/Move4AS_A_Multimodal_Dataset_Addressing_Motor_Function_in_Autism/28296518
+
 Why similar code appears in several project files
 -------------------------------------------------
 Many experiment files repeat the same setup on purpose. Each notebook/script is

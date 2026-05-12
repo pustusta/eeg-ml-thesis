@@ -31,9 +31,6 @@ EEG_Conformer_reference.py
 data/
   MASTER_manifest_CLEAN.csv
   MASTER_manifest_RAW_NORMALIZED.csv
-  original_dataset/
-  raw_cut_data/
-  normalized_per_subject_per_channel_cut_data/
 
 preprocessing_scripts/
   segmentation/
@@ -44,6 +41,38 @@ preprocessing_scripts/
 training_scripts/
   eegnet/
   eeg-conformer/
+```
+
+Large data folders are not meant to be the main content of the repository. The preprocessed `cut_data` and normalized EEG arrays can be downloaded from the project Google Drive folder, while the original Move4AS dataset is available from Figshare.
+
+## Data Sources
+
+Preprocessed project data:
+
+```text
+https://drive.google.com/drive/folders/1haK5k7ednrD0RoFUJob3cUa5dFKBPesp
+```
+
+This Google Drive folder contains the prepared data used by the notebooks, including:
+
+- `cut_data`
+- normalized EEG segment arrays
+- related manifest files
+
+Original public dataset:
+
+```text
+https://springernature.figshare.com/articles/dataset/Move4AS_A_Multimodal_Dataset_Addressing_Motor_Function_in_Autism/28296518?file=54687659
+```
+
+The original dataset is **Move4AS: A Multimodal Dataset Addressing Motor Function in Autism**. It contains EEG and 3D motion data collected during walking and dancing imitation tasks. The dataset includes a non-autistic control group and an autistic clinical group.
+
+Reference article:
+
+```text
+Paulo, J.R. et al. A Multimodal Dataset Addressing Motor Function in Autism.
+Scientific Data 12, 959 (2025).
+https://doi.org/10.1038/s41597-025-05313-0
 ```
 
 ## Important Note About Repetition
@@ -135,7 +164,7 @@ These notebooks run the final model configurations, including leave-one-subject-
 
 ## Data Manifests
 
-The manifest CSV files describe where EEG segment files are stored and which labels they have.
+The manifest CSV files describe where EEG segment files are stored after preprocessing and which labels they have. The large `.npy` segment files themselves should be downloaded from the Google Drive folder listed above.
 
 Important files:
 

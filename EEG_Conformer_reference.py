@@ -10,6 +10,16 @@ The original code was written in a notebook. This reference file keeps
 notebook-like `# %%` markers, which makes it easy to navigate by sections while
 still keeping everything in a normal `.py` file.
 
+Data sources
+------------
+The preprocessed project data (`cut_data`, normalized EEG arrays, and manifests)
+are stored externally in the project Google Drive folder:
+https://drive.google.com/drive/folders/1haK5k7ednrD0RoFUJob3cUa5dFKBPesp
+
+The original public dataset is Move4AS: A Multimodal Dataset Addressing Motor
+Function in Autism, available from Figshare:
+https://springernature.figshare.com/articles/dataset/Move4AS_A_Multimodal_Dataset_Addressing_Motor_Function_in_Autism/28296518
+
 Why the project contains similar experiment files
 -------------------------------------------------
 The similarity is intentional. Each experiment file contains its own data
