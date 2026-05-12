@@ -34,6 +34,7 @@ data/
 
 preprocessing_scripts/
   segmentation/
+  artifact_handling/
   normalization/
   subject_selection/
   feature_selection/
@@ -105,7 +106,29 @@ preprocessing_scripts/segmentation/
 
 These notebooks cut the original EEG recordings into fixed-length segments and help visually inspect individual segments.
 
-### 2. Normalization
+### 2. Artifact Handling
+
+Located in:
+
+```text
+preprocessing_scripts/artifact_handling/
+```
+
+This notebook creates the cleaned manifest used after manual artifact review:
+
+```text
+CLEAN_manifest_CREATION.ipynb
+```
+
+It loads the raw master manifest, removes EEG segments with known signal disconnections or invalid segment shapes, and checks the remaining class and activity distribution. In the current cleaned version, 546 problematic segments are excluded, reducing the manifest from 7253 to 6707 rows.
+
+The resulting cleaned manifest is stored as:
+
+```text
+data/MASTER_manifest_CLEAN.csv
+```
+
+### 3. Normalization
 
 Located in:
 
@@ -115,7 +138,7 @@ preprocessing_scripts/normalization/
 
 These notebooks normalize EEG data, especially per subject and per channel, so that model training is less affected by absolute amplitude differences between subjects.
 
-### 3. Subject Selection
+### 4. Subject Selection
 
 Located in:
 
@@ -141,7 +164,7 @@ S12, S14, S7, S5, S6, S15, S13, S9, S1, S10, S4
 
 The detailed motivation and subgroup-classification results are described in thesis section 4.4.6 and Appendix A.6.
 
-### 4. Feature Selection
+### 5. Feature Selection
 
 Located in:
 
@@ -151,7 +174,7 @@ preprocessing_scripts/feature_selection/
 
 These notebooks test different channel combinations and frequency bands. The goal is to find which EEG channels and frequency ranges work best for classification.
 
-### 5. Final Training
+### 6. Final Training
 
 Located in:
 
@@ -172,6 +195,8 @@ Important files:
 data/MASTER_manifest_CLEAN.csv
 data/MASTER_manifest_RAW_NORMALIZED.csv
 ```
+
+`MASTER_manifest_CLEAN.csv` is the artifact-filtered manifest created after removing manually identified disconnected or invalid EEG segments. `MASTER_manifest_RAW_NORMALIZED.csv` points to the normalized EEG arrays used by the model notebooks.
 
 The model scripts usually read a manifest, remove excluded subjects or labels, then construct a binary target:
 
